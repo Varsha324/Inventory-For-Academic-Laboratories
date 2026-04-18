@@ -12,6 +12,7 @@ import {
   Calendar,
   Mail,
   MessageSquare,
+  RotateCcw,
 } from "lucide-react";
 
 import "./ActiveLoans.css";
@@ -20,7 +21,6 @@ import API from "../Api";
 export default function ActiveLoans() {
 
   const navigate = useNavigate();
-
   const [loans, setLoans] = useState([]);
   const [search, setSearch] = useState("");
 
@@ -158,6 +158,16 @@ export default function ActiveLoans() {
         <div className="loan-grid">
           {filteredLoans.map((loan) => {
             const statusLabel = getLoanStatus(loan);
+
+            // ✅ Use returnedAt if present, otherwise fall back to updatedAt
+            // (covers old records created before returnedAt field was added)
+            const returnedDate =
+              loan.returnedAt
+                ? formatDate(loan.returnedAt)
+                : loan.status === "Returned" && loan.updatedAt
+                ? formatDate(loan.updatedAt)
+                : "-";
+
             return (
               <LoanCard
                 key={loan._id}
@@ -169,6 +179,7 @@ export default function ActiveLoans() {
                 email={loan.student?.email}
                 borrowed={formatDate(loan.borrowDate)}
                 due={formatDate(loan.dueDate)}
+                returnedAt={returnedDate}
                 status={statusLabel}
                 note={loan.notes}
                 onReturn={() => returnLoan(loan._id)}
@@ -222,13 +233,13 @@ function LoanCard({
   email,
   borrowed,
   due,
+  returnedAt,
   status,
   note,
   onReturn,
   canReturn,
 }) {
 
-  // Generate initials from student name
   const getInitials = (name = "") => {
     return name
       .split(" ")
@@ -239,26 +250,24 @@ function LoanCard({
 
   const statusKey = status.toLowerCase();
   const isOverdue = statusKey === "overdue";
+  const isReturned = statusKey === "returned";
 
   return (
     <div className={`loan-card ${statusKey}`}>
 
-      {/* ---- Top section: component info ---- */}
+      {/* ---- Top section ---- */}
       <div className="loan-card-top">
         <div className="loan-header">
 
-          {/* Component icon */}
           <div className="loan-icon">
             <Box size={16} />
           </div>
 
-          {/* Component name + qty */}
           <div className="loan-title-text">
             <h4>{component}</h4>
             <span className="qty">Qty: {qty}</span>
           </div>
 
-          {/* Status badge */}
           <span className={`badge ${statusKey}`}>{status}</span>
 
         </div>
@@ -267,10 +276,10 @@ function LoanCard({
       {/* Divider */}
       <div className="card-divider" />
 
-      {/* ---- Bottom section: student + dates ---- */}
+      {/* ---- Bottom section ---- */}
       <div className="loan-card-bottom">
 
-        {/* Student row */}
+        {/* Student */}
         <div className="loan-user">
           <div className={`student-avatar ${statusKey}`}>
             {getInitials(student)}
@@ -288,7 +297,7 @@ function LoanCard({
           <a href={`mailto:${email}`}>{email}</a>
         </div>
 
-        {/* Dates */}
+        {/* Dates row */}
         <div className="loan-dates">
 
           <div className="date-chip">
@@ -299,17 +308,33 @@ function LoanCard({
             <div className="date-value">{borrowed}</div>
           </div>
 
-          <div className={`date-chip ${isOverdue ? "overdue-chip" : ""}`}>
-            <div className={`date-label ${isOverdue ? "overdue-label" : ""}`}>
-              <Clock size={11} />
-              Due
+          {/* Due — only for active / overdue */}
+          {!isReturned && (
+            <div className={`date-chip ${isOverdue ? "overdue-chip" : ""}`}>
+              <div className={`date-label ${isOverdue ? "overdue-label" : ""}`}>
+                <Clock size={11} />
+                Due
+              </div>
+              <div className={`date-value ${isOverdue ? "overdue-value" : ""}`}>
+                {due}
+              </div>
             </div>
-            <div className={`date-value ${isOverdue ? "overdue-value" : ""}`}>
-              {due}
-            </div>
-          </div>
+          )}
 
         </div>
+
+        {/* ✅ Returned date — always shown for returned cards */}
+        {isReturned && (
+          <div className="date-chip returned-chip">
+            <div className="date-label returned-label">
+              <RotateCcw size={11} />
+              Returned on
+            </div>
+            <div className="date-value returned-value">
+              {returnedAt !== "-" ? returnedAt : "—"}
+            </div>
+          </div>
+        )}
 
         {/* Return button */}
         {canReturn && (

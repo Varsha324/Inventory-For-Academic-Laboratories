@@ -18,9 +18,31 @@ export default function BorrowStatus() {
   const [borrowedData, setBorrowedData] = useState([]);
 
   // ===============================
+  // FORMAT DATE HELPER
+  // ===============================
+  const formatDate = (date) => {
+    if (!date) return "-";
+    return new Date(date).toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+  };
+
+  // ===============================
+  // RETURNED DATE — returnedAt with
+  // updatedAt fallback for old records
+  // ===============================
+  const getReturnedDate = (item) => {
+    if (item.status !== "Returned") return "-";
+    if (item.returnedAt) return formatDate(item.returnedAt);
+    if (item.updatedAt) return formatDate(item.updatedAt);
+    return "-";
+  };
+
+  // ===============================
   // FETCH BORROW REQUESTS
   // ===============================
-
   useEffect(() => {
     const fetchBorrowStatus = async () => {
       try {
@@ -38,7 +60,6 @@ export default function BorrowStatus() {
     <div className="student-dashboard-container">
 
       {/* ================= Sidebar ================= */}
-
       <aside className="sidebar">
         <div className="sidebar-header">
           <h1>LabStock</h1>
@@ -46,28 +67,24 @@ export default function BorrowStatus() {
         </div>
 
         <nav className="sidebar-nav">
-
           <SidebarItem
             icon={<LayoutDashboard />}
             label="Student Dashboard"
             active={isActive("/student-dashboard")}
             onClick={() => navigate("/student-dashboard")}
           />
-
           <SidebarItem
             icon={<ArrowLeftRight />}
             label="Borrow Component"
             active={isActive("/borrow")}
             onClick={() => navigate("/borrow")}
           />
-
           <SidebarItem
             icon={<Bell />}
             label="Borrow Status"
             active={isActive("/borrow-status")}
             onClick={() => navigate("/borrow-status")}
           />
-
         </nav>
 
         <div className="sidebar-footer">
@@ -78,19 +95,15 @@ export default function BorrowStatus() {
       </aside>
 
       {/* ================= Main Content ================= */}
-
       <main className="main-content">
 
         <h2>Borrowed Components Status</h2>
-
         <p className="subtitle">
           View borrowing history, collection schedule, and request status
         </p>
 
         <div className="table-container">
-
           <div className="table-wrapper">
-
             <table>
 
               <thead>
@@ -102,15 +115,15 @@ export default function BorrowStatus() {
                   <th>Due Date</th>
                   <th>Collection Date</th>
                   <th>Collection Time</th>
+                  <th>Returned On</th>   {/* ✅ new column */}
                   <th>Status</th>
                 </tr>
               </thead>
 
               <tbody>
-
                 {borrowedData.length === 0 ? (
                   <tr>
-                    <td colSpan="8" className="no-data">
+                    <td colSpan="9" className="no-data">
                       No borrow requests found
                     </td>
                   </tr>
@@ -126,28 +139,31 @@ export default function BorrowStatus() {
 
                       <td>{item.quantity}</td>
 
-                      <td>
-                        {item.dueDate
-                          ? new Date(item.dueDate).toLocaleDateString()
-                          : "-"}
-                      </td>
+                      <td>{formatDate(item.dueDate)}</td>
 
                       <td>
                         {item.allocatedDate
-                          ? new Date(item.allocatedDate).toLocaleDateString()
+                          ? formatDate(item.allocatedDate)
                           : "Not Assigned"}
                       </td>
 
                       <td>
-                        {item.allocatedTime
-                          ? item.allocatedTime
-                          : "Not Assigned"}
+                        {item.allocatedTime || "Not Assigned"}
+                      </td>
+
+                      {/* ✅ Returned On — shows date only for returned items */}
+                      <td>
+                        {item.status === "Returned" ? (
+                          <span className="returned-date">
+                            {getReturnedDate(item)}
+                          </span>
+                        ) : (
+                          <span className="returned-date-empty">—</span>
+                        )}
                       </td>
 
                       <td>
-                        <span
-                          className={`status-badge ${item.status}`}
-                        >
+                        <span className={`status-badge ${item.status}`}>
                           {item.status}
                         </span>
                       </td>
@@ -155,23 +171,18 @@ export default function BorrowStatus() {
                     </tr>
                   ))
                 )}
-
               </tbody>
 
             </table>
-
           </div>
-
         </div>
 
       </main>
-
     </div>
   );
 }
 
 /* ================= Sidebar Item ================= */
-
 function SidebarItem({ icon, label, active, onClick }) {
   return (
     <div

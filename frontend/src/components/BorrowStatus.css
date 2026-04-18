@@ -106,3 +106,17 @@ td {
   background-color: #e0f2fe;
   color: #075985;
 }
+/* Add these to the bottom of your BorrowStatus.css */
+ 
+/* Returned date — shown for returned rows */
+.returned-date {
+  font-size: 13px;
+  font-weight: 600;
+  color: #16a34a;
+}
+ 
+/* Dash placeholder for non-returned rows */
+.returned-date-empty {
+  font-size: 14px;
+  color: #cbd5e1;
+}

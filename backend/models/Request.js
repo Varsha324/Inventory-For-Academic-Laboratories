@@ -56,6 +56,12 @@ const requestSchema = new mongoose.Schema(
       required: true,
     },
 
+    // ✅ Stored when admin clicks "Mark as returned"
+    returnedAt: {
+      type: Date,
+      default: null,
+    },
+
     status: {
       type: String,
       enum: ["Pending", "Approved", "Rejected", "Returned"],
@@ -70,13 +76,14 @@ const requestSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
     },
-    allocatedDate: {
-  type: Date,
-},
 
-allocatedTime: {
-  type: String,
-},
+    allocatedDate: {
+      type: Date,
+    },
+
+    allocatedTime: {
+      type: String,
+    },
   },
   {
     timestamps: true,

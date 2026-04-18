@@ -460,11 +460,11 @@
 }
 
 .return-btn.overdue-btn {
-  background: #44a2ef;
+  background: #ef4444;
 }
 
 .return-btn.overdue-btn:hover {
-  background: #44a2ef;
+  background: #dc2626;
 }
 
 /* ---- Note ---- */
@@ -490,4 +490,20 @@
   color: #64748b;
   font-style: italic;
   line-height: 1.5;
+}
+
+/* ---- Returned date chip ---- */
+.returned-chip {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  margin-bottom: 12px;
+}
+
+.returned-label {
+  color: #16a34a;
+}
+
+.returned-value {
+  color: #15803d;
+  font-weight: 600;
 }
