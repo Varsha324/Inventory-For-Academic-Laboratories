@@ -1,0 +1,493 @@
+/* ================================
+   LAYOUT
+================================ */
+.dashboard-container {
+  display: flex;
+  height: 100vh;
+  background: #f8fafc;
+  font-family: Inter, sans-serif;
+}
+
+/* ================================
+   SIDEBAR
+================================ */
+.sidebar {
+  width: 260px;
+  background: linear-gradient(to bottom, #312e81, #020617);
+  color: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  padding: 24px;
+}
+
+.sidebar-header h1 {
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+}
+
+.sidebar-header p {
+  font-size: 12px;
+  color: #a5b4fc;
+  margin-top: 2px;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 0 16px;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  cursor: pointer;
+  color: #e0e7ff;
+  margin-bottom: 6px;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.sidebar-item.active {
+  background: #6d28d9;
+}
+
+.sidebar-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-footer {
+  padding: 16px;
+}
+
+.sidebar-footer button {
+  width: 100%;
+  background: transparent;
+  border: 1px solid #475569;
+  color: white;
+  padding: 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.sidebar-footer button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ================================
+   MAIN PAGE
+================================ */
+.active-loans-page {
+  flex: 1;
+  padding: 32px;
+  overflow-y: auto;
+}
+
+.page-header h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.page-header p {
+  color: #64748b;
+  font-size: 14px;
+  margin-top: 4px;
+  margin-bottom: 24px;
+}
+
+/* ================================
+   STATS
+================================ */
+.loan-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: white;
+  border: 0.5px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.stat-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-icon.yellow {
+  background: #fff7ed;
+  color: #f97316;
+}
+
+.stat-icon.red {
+  background: #fee2e2;
+  color: #ef4444;
+}
+
+.stat-icon.green {
+  background: #ecfdf5;
+  color: #22c55e;
+}
+
+.stat-card h3 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.stat-card p {
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+/* ================================
+   SEARCH
+================================ */
+.loan-controls {
+  margin: 20px 0;
+}
+
+.search-box {
+  background: white;
+  border-radius: 12px;
+  padding: 10px 16px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border: 0.5px solid #e5e7eb;
+  color: #94a3b8;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+  color: #0f172a;
+  background: transparent;
+}
+
+.search-box input::placeholder {
+  color: #94a3b8;
+}
+
+/* ================================
+   LOAN GRID
+================================ */
+.loan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* ================================
+   LOAN CARD
+================================ */
+.loan-card {
+  background: white;
+  border: 0.5px solid #e5e7eb;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.loan-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+}
+
+.loan-card.returned {
+  opacity: 0.72;
+}
+
+/* ---- Card Top ---- */
+.loan-card-top {
+  padding: 16px 16px 0;
+}
+
+.loan-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.loan-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #eef2ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4f46e5;
+  flex-shrink: 0;
+}
+
+.loan-title-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.loan-title-text h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.qty {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 2px;
+  display: block;
+}
+
+/* ---- Divider ---- */
+.card-divider {
+  height: 0.5px;
+  background: #f1f5f9;
+}
+
+/* ---- Card Bottom ---- */
+.loan-card-bottom {
+  padding: 12px 16px 16px;
+}
+
+/* ---- Student Row ---- */
+.loan-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+}
+
+.student-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ede9fe;
+  color: #6d28d9;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.student-avatar.overdue {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.student-avatar.returned {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.user-info strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+  display: block;
+}
+
+.user-info p {
+  font-size: 11px;
+  color: #64748b;
+  margin: 1px 0 0;
+}
+
+.user-info small {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+/* ---- Email ---- */
+.loan-mail {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-bottom: 12px;
+  color: #94a3b8;
+}
+
+.loan-mail a {
+  font-size: 12px;
+  color: #4f46e5;
+  text-decoration: none;
+}
+
+.loan-mail a:hover {
+  text-decoration: underline;
+}
+
+/* ---- Dates ---- */
+.loan-dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.date-chip {
+  background: #f8fafc;
+  border: 0.5px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.date-chip.overdue-chip {
+  border-color: #fca5a5;
+  background: #fff5f5;
+}
+
+.date-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 4px;
+}
+
+.date-label.overdue-label {
+  color: #dc2626;
+}
+
+.date-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.date-value.overdue-value {
+  color: #dc2626;
+}
+
+/* ---- Badge ---- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: block;
+}
+
+.badge.active {
+  background: #fef9c3;
+  color: #92400e;
+}
+
+.badge.active::before {
+  background: #d97706;
+}
+
+.badge.overdue {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.badge.overdue::before {
+  background: #dc2626;
+}
+
+.badge.returned {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge.returned::before {
+  background: #22c55e;
+}
+
+/* ---- Return Button ---- */
+.return-btn {
+  width: 100%;
+  padding: 9px;
+  border: none;
+  border-radius: 10px;
+  background: #22c55e;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.return-btn:hover {
+  background: #16a34a;
+}
+
+.return-btn.overdue-btn {
+  background: #44a2ef;
+}
+
+.return-btn.overdue-btn:hover {
+  background: #44a2ef;
+}
+
+/* ---- Note ---- */
+.note {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border-left: 2px solid #e2e8f0;
+  align-items: flex-start;
+}
+
+.note-icon {
+  color: #94a3b8;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.note em {
+  font-size: 12px;
+  color: #64748b;
+  font-style: italic;
+  line-height: 1.5;
+}
