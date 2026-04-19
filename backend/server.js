@@ -22,7 +22,7 @@ app.use(
 app.use("/api/components", require("./routes/componentRoutes"));
 app.use("/api/requests", require("./routes/requestRoutes"));
 app.use("/api/users", require("./routes/userRoutes"));
-
+app.use("/api/queries", require("./routes/queryRoutes"));
 // Error Handler
 app.use(errorHandler);
 

@@ -6,6 +6,7 @@ import {
   Bell,
   LogOut,
   Search,
+  MessageCircle,
   Mail,
   AlertTriangle,
 } from "lucide-react";
@@ -87,6 +88,11 @@ export default function Notifications() {
             label="Active Loans"
             onClick={() => navigate("/active-loans")}
           />
+ <SidebarItem
+             icon={<MessageCircle />}
+             label="Student Queries"
+             onClick={() => navigate("/admin-queries")}
+           />
 
           <SidebarItem icon={<Bell />} label="Notifications" active />
         </nav>

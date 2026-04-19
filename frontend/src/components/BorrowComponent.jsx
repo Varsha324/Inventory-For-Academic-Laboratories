@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { LayoutDashboard, ArrowLeftRight, Bell, LogOut } from "lucide-react";
+import { LayoutDashboard, ArrowLeftRight, Bell, LogOut , MessageCircle} from "lucide-react";
 import "./BorrowComponent.css";
 import API from "../Api";
 
@@ -149,7 +149,12 @@ export default function BorrowComponent() {
             active={isActive("/borrow-status")}
             onClick={() => navigate("/borrow-status")}
           />
-
+<SidebarItem
+  icon={<MessageCircle />}
+  label="My Queries"
+  active={isActive("/my-queries")}
+  onClick={() => navigate("/my-queries")}
+/>
         </nav>
 
         <div className="sidebar-footer">

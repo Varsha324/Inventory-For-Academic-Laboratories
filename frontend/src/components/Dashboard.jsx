@@ -7,6 +7,7 @@ import {
   LogOut,
   TrendingUp,
   Users,
+  MessageCircle,
   Clock,
 } from "lucide-react";
 import "./Dashboard.css";
@@ -57,7 +58,12 @@ export default function Dashboard() {
             active={isActive("/active-loans")}
             onClick={() => navigate("/active-loans")}
           />
-
+      <SidebarItem
+  icon={<MessageCircle />}
+  label="Student Queries"
+  active={isActive("/admin-queries")}
+  onClick={() => navigate("/admin-queries")}
+/>
           <SidebarItem
             icon={<Bell />}
             label="Notifications"

@@ -12,6 +12,9 @@ import StudentDashboard from "./components/StudentDashBoard";
 import EditComponent from "./components/EditComponent";
 import BorrowStatus from "./components/BorrowStatus";
 import AdminRequest from "./components/AdminRequest";
+import Signup from "./components/Signup";
+import StudentQueries from "./components/StudentQueries";
+import AdminQueries   from "./components/AdminQueries";
 function App() {
   return (
     <Router>
@@ -36,6 +39,9 @@ function App() {
         <Route path="/borrow-status" element={<BorrowStatus />} />
         <Route path="/admin-requests" element={<AdminRequest />} />
         <Route path="/admin-dashboard" element={<AdminRequest />} />  
+         <Route path="/signup" element={<Signup />} /> 
+         <Route path="/my-queries"    element={<StudentQueries />} />
+     <Route path="/admin-queries" element={<AdminQueries />} />
       </Routes>
     </Router>
   );

@@ -5,6 +5,7 @@ import {
   ArrowLeftRight,
   LogOut,
   Bell,
+  MessageCircle,
 } from "lucide-react";
 import "./BorrowStatus.css";
 import API from "../Api";
@@ -85,6 +86,12 @@ export default function BorrowStatus() {
             active={isActive("/borrow-status")}
             onClick={() => navigate("/borrow-status")}
           />
+          <SidebarItem
+  icon={<MessageCircle />}
+  label="My Queries"
+  active={isActive("/my-queries")}
+  onClick={() => navigate("/my-queries")}
+/>
         </nav>
 
         <div className="sidebar-footer">

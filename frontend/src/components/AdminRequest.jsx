@@ -5,6 +5,7 @@ import {
   Box,
   Bell,
   LogOut,
+    MessageCircle,
 } from "lucide-react";
 import "./AdminRequest.css";
 import API from "../Api";
@@ -107,6 +108,11 @@ const returnComponent = async (id) => {
             icon={<Box />}
             label="Active Loans"
             onClick={() => navigate("/active-loans")}
+          />
+          <SidebarItem
+            icon={<MessageCircle />}
+            label="Student Queries"
+            onClick={() => navigate("/student-queries")}
           />
 
           <SidebarItem icon={<Bell />} label="Notifications"  />

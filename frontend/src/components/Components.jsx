@@ -7,6 +7,7 @@ import {
   LogOut,
   Plus,
   Search,
+  MessageCircle,
   Filter,
 } from "lucide-react";
 import "./Components.css";
@@ -82,6 +83,12 @@ export default function Components() {
             onClick={() => navigate("/active-loans")}
           />
 
+ <SidebarItem
+            icon={<MessageCircle />}
+            label="Student Queries"
+            onClick={() => navigate("/student-queries")}
+          />
+  
           <SidebarItem
             icon={<Bell />}
             label="Notifications"

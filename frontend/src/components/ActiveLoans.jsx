@@ -13,10 +13,13 @@ import {
   Mail,
   MessageSquare,
   RotateCcw,
+  MessageCircle,
+  Download,
 } from "lucide-react";
 
 import "./ActiveLoans.css";
 import API from "../Api";
+import { generateSlip } from "./generateSlip";
 
 export default function ActiveLoans() {
 
@@ -25,7 +28,7 @@ export default function ActiveLoans() {
   const [search, setSearch] = useState("");
 
   // =========================
-  // DATE FORMAT FUNCTION
+  // DATE FORMAT
   // =========================
   const formatDate = (date) => {
     if (!date) return "-";
@@ -83,7 +86,7 @@ export default function ActiveLoans() {
   // =========================
   // STATS
   // =========================
-  const activeLoans = loans.filter((l) => getLoanStatus(l) === "Active");
+  const activeLoans  = loans.filter((l) => getLoanStatus(l) === "Active");
   const overdueLoans = loans.filter((l) => getLoanStatus(l) === "Overdue");
   const returnedLoans = loans.filter((l) => getLoanStatus(l) === "Returned");
 
@@ -93,8 +96,8 @@ export default function ActiveLoans() {
   const filteredLoans = loans
     .filter((loan) => ["Approved", "Returned"].includes(loan.status))
     .filter((loan) => {
-      const studentName = loan.student?.fullName || "";
-      const componentName = loan.componentName || "";
+      const studentName   = loan.student?.fullName  || "";
+      const componentName = loan.componentName      || "";
       const term = search.toLowerCase();
       return (
         studentName.toLowerCase().includes(term) ||
@@ -113,11 +116,17 @@ export default function ActiveLoans() {
         </div>
 
         <nav className="sidebar-nav">
-          <SidebarItem icon={<LayoutDashboard size={18} />} label="Dashboard" onClick={() => navigate("/dashboard")} />
-          <SidebarItem icon={<Box size={18} />} label="Components" onClick={() => navigate("/components")} />
-          <SidebarItem icon={<Box size={18} />} label="Borrow Requests" onClick={() => navigate("/admin-requests")} />
-          <SidebarItem icon={<Clock size={18} />} label="Active Loans" active onClick={() => navigate("/active-loans")} />
-          <SidebarItem icon={<Bell size={18} />} label="Notifications" onClick={() => navigate("/notifications")} />
+          <SidebarItem icon={<LayoutDashboard size={18} />} label="Dashboard"       onClick={() => navigate("/dashboard")}     />
+          <SidebarItem icon={<Box size={18} />}            label="Components"       onClick={() => navigate("/components")}    />
+          <SidebarItem icon={<Box size={18} />}            label="Borrow Requests"  onClick={() => navigate("/admin-requests")}/>
+          <SidebarItem icon={<Clock size={18} />}          label="Active Loans" active onClick={() => navigate("/active-loans")} />
+          <SidebarItem
+            icon={<MessageCircle />}
+            label="Student Queries"
+            onClick={() => navigate("/admin-queries")}
+          />
+          <SidebarItem icon={<Bell size={18} />}           label="Notifications"    onClick={() => navigate("/notifications")} />
+          
         </nav>
 
         <div className="sidebar-footer">
@@ -137,9 +146,9 @@ export default function ActiveLoans() {
 
         {/* Stats */}
         <div className="loan-stats">
-          <StatCard icon={<Clock size={20} />} value={activeLoans.length} label="Active" color="yellow" />
-          <StatCard icon={<AlertTriangle size={20} />} value={overdueLoans.length} label="Overdue" color="red" />
-          <StatCard icon={<CheckCircle size={20} />} value={returnedLoans.length} label="Returned" color="green" />
+          <StatCard icon={<Clock size={20} />}          value={activeLoans.length}   label="Active"   color="yellow" />
+          <StatCard icon={<AlertTriangle size={20} />}  value={overdueLoans.length}  label="Overdue"  color="red"    />
+          <StatCard icon={<CheckCircle size={20} />}    value={returnedLoans.length} label="Returned" color="green"  />
         </div>
 
         {/* Search */}
@@ -159,8 +168,6 @@ export default function ActiveLoans() {
           {filteredLoans.map((loan) => {
             const statusLabel = getLoanStatus(loan);
 
-            // ✅ Use returnedAt if present, otherwise fall back to updatedAt
-            // (covers old records created before returnedAt field was added)
             const returnedDate =
               loan.returnedAt
                 ? formatDate(loan.returnedAt)
@@ -171,6 +178,7 @@ export default function ActiveLoans() {
             return (
               <LoanCard
                 key={loan._id}
+                loan={loan}                              // ✅ pass full loan for PDF
                 component={loan.componentName}
                 qty={loan.quantity}
                 student={loan.student?.fullName}
@@ -225,6 +233,7 @@ function StatCard({ icon, value, label, color }) {
    LOAN CARD
 ================================ */
 function LoanCard({
+  loan,         // full raw loan object — passed to generateSlip
   component,
   qty,
   student,
@@ -240,22 +249,17 @@ function LoanCard({
   canReturn,
 }) {
 
-  const getInitials = (name = "") => {
-    return name
-      .split(" ")
-      .slice(0, 2)
-      .map((w) => w[0]?.toUpperCase() || "")
-      .join("");
-  };
+  const getInitials = (name = "") =>
+    name.split(" ").slice(0, 2).map((w) => w[0]?.toUpperCase() || "").join("");
 
-  const statusKey = status.toLowerCase();
-  const isOverdue = statusKey === "overdue";
+  const statusKey  = status.toLowerCase();
+  const isOverdue  = statusKey === "overdue";
   const isReturned = statusKey === "returned";
 
   return (
     <div className={`loan-card ${statusKey}`}>
 
-      {/* ---- Top section ---- */}
+      {/* ---- Top: component info ---- */}
       <div className="loan-card-top">
         <div className="loan-header">
 
@@ -273,10 +277,9 @@ function LoanCard({
         </div>
       </div>
 
-      {/* Divider */}
       <div className="card-divider" />
 
-      {/* ---- Bottom section ---- */}
+      {/* ---- Bottom: student + dates + actions ---- */}
       <div className="loan-card-bottom">
 
         {/* Student */}
@@ -297,23 +300,20 @@ function LoanCard({
           <a href={`mailto:${email}`}>{email}</a>
         </div>
 
-        {/* Dates row */}
+        {/* Dates */}
         <div className="loan-dates">
 
           <div className="date-chip">
             <div className="date-label">
-              <Calendar size={11} />
-              Borrowed
+              <Calendar size={11} /> Borrowed
             </div>
             <div className="date-value">{borrowed}</div>
           </div>
 
-          {/* Due — only for active / overdue */}
           {!isReturned && (
             <div className={`date-chip ${isOverdue ? "overdue-chip" : ""}`}>
               <div className={`date-label ${isOverdue ? "overdue-label" : ""}`}>
-                <Clock size={11} />
-                Due
+                <Clock size={11} /> Due
               </div>
               <div className={`date-value ${isOverdue ? "overdue-value" : ""}`}>
                 {due}
@@ -323,12 +323,11 @@ function LoanCard({
 
         </div>
 
-        {/* ✅ Returned date — always shown for returned cards */}
+        {/* Returned date */}
         {isReturned && (
           <div className="date-chip returned-chip">
             <div className="date-label returned-label">
-              <RotateCcw size={11} />
-              Returned on
+              <RotateCcw size={11} /> Returned on
             </div>
             <div className="date-value returned-value">
               {returnedAt !== "-" ? returnedAt : "—"}
@@ -336,15 +335,32 @@ function LoanCard({
           </div>
         )}
 
-        {/* Return button */}
-        {canReturn && (
-          <button
-            className={`return-btn ${isOverdue ? "overdue-btn" : ""}`}
-            onClick={onReturn}
-          >
-            Mark as returned
-          </button>
-        )}
+        {/* ---- Action buttons row ---- */}
+        <div className="card-actions">
+
+          {/* Return button */}
+          {canReturn && (
+            <button
+              className={`return-btn ${isOverdue ? "overdue-btn" : ""}`}
+              onClick={onReturn}
+            >
+              Mark as returned
+            </button>
+          )}
+
+          {/* ✅ Download Slip button — shown for Approved & Returned */}
+          {(status === "Active" || status === "Overdue" || isReturned) && (
+            <button
+              className="slip-btn"
+              onClick={() => generateSlip(loan)}
+              title="Download borrow slip"
+            >
+              <Download size={14} />
+              Slip
+            </button>
+          )}
+
+        </div>
 
         {/* Note */}
         {note && (

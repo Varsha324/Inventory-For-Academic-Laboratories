@@ -1,88 +1,203 @@
-/* ===== Login Scoped Styles ===== */
-
+/* ================================
+   CONTAINER
+================================ */
 .login-container {
-  height: 100vh;
-  background: linear-gradient(135deg, #1e1b4b, #020617);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #312e81 0%, #020617 100%);
+  padding: 24px;
+}
+
+/* ================================
+   CARD
+================================ */
+.login-card {
+  background: white;
+  border-radius: 20px;
+  padding: 36px 32px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* ================================
+   LOGO
+================================ */
+.login-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.login-logo-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #6d28d9, #312e81);
+  color: white;
+  font-size: 22px;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.login-card {
-  width: 380px;
-  background: #ffffff;
-  border-radius: 16px;
-  padding: 36px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-  text-align: center;
-}
-
+/* ================================
+   HEADING
+================================ */
 .login-title {
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 700;
-  color: #020617;
-  margin-bottom: 6px;
+  color: #0f172a;
+  text-align: center;
+  margin-bottom: 4px;
 }
 
 .login-subtitle {
   font-size: 14px;
   color: #64748b;
-  margin-bottom: 28px;
+  text-align: center;
+  margin-bottom: 24px;
 }
 
+/* ================================
+   FORM
+================================ */
 .login-form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 
-/* 🔒 Scoped input group */
 .login-input-group {
   display: flex;
   align-items: center;
   gap: 10px;
-  border: 1px solid #e5e7eb;
-  padding: 12px 14px;
-  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 11px 14px;
   background: #f8fafc;
+  color: #94a3b8;
+  transition: border-color 0.2s, background 0.2s;
 }
 
-.login-input-group svg {
-  color: #475569;
+.login-input-group:focus-within {
+  border-color: #6d28d9;
+  background: white;
+  color: #6d28d9;
 }
 
 .login-input-group input {
+  flex: 1;
   border: none;
   outline: none;
   background: transparent;
-  width: 100%;
   font-size: 14px;
+  color: #0f172a;
 }
 
-.login-btn {
-  margin-top: 10px;
-  padding: 12px;
-  border-radius: 10px;
+.login-input-group input::placeholder {
+  color: #94a3b8;
+}
+
+/* ================================
+   EYE BUTTON
+================================ */
+.eye-btn {
+  background: none;
   border: none;
-  background: linear-gradient(to right, #4f46e5, #4338ca);
+  cursor: pointer;
+  color: #94a3b8;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  transition: color 0.15s;
+}
+
+.eye-btn:hover {
+  color: #475569;
+}
+
+/* ================================
+   ROLE SELECTOR
+================================ */
+.role-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.role-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #475569;
+}
+
+.role-selector {
+  display: flex;
+  gap: 8px;
+}
+
+.role-btn {
+  flex: 1;
+  padding: 9px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+  font-size: 13px;
+  font-weight: 500;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.role-btn.active {
+  background: #ede9fe;
+  border-color: #6d28d9;
+  color: #5b21b6;
+  font-weight: 600;
+}
+
+/* ================================
+   SUBMIT BUTTON
+================================ */
+.login-btn {
+  padding: 12px;
+  background: linear-gradient(135deg, #6d28d9, #312e81);
   color: white;
+  border: none;
+  border-radius: 12px;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
+  margin-top: 4px;
+  transition: opacity 0.2s;
 }
 
 .login-btn:hover {
-  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+  opacity: 0.88;
 }
 
-/* ===== Divider ===== */
+.login-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ================================
+   DIVIDER
+================================ */
 .login-divider {
-  margin: 20px 0;
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #94a3b8;
+  margin: 18px 0;
   font-size: 12px;
+  color: #cbd5e1;
 }
 
 .login-divider::before,
@@ -90,34 +205,66 @@
   content: "";
   flex: 1;
   height: 1px;
-  background: #e5e7eb;
+  background: #e2e8f0;
 }
 
-/* ===== Google Button ===== */
+/* ================================
+   GOOGLE BUTTON
+================================ */
 .google-btn {
   width: 100%;
-  padding: 12px;
-  border-radius: 10px;
-  border: 1px solid #e5e7eb;
-  background: white;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  cursor: pointer;
+  padding: 11px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: white;
+  font-size: 14px;
   font-weight: 500;
-}
-
-.google-btn img {
-  width: 18px;
+  color: #0f172a;
+  cursor: pointer;
+  transition: background 0.2s;
 }
 
 .google-btn:hover {
   background: #f8fafc;
 }
 
+.google-btn img {
+  width: 18px;
+  height: 18px;
+}
+
+/* ================================
+   SIGNUP PROMPT
+================================ */
+.signup-prompt {
+  text-align: center;
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 18px;
+}
+
+.signup-link {
+  color: #6d28d9;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.signup-link:hover {
+  color: #5b21b6;
+}
+
+/* ================================
+   FOOTER
+================================ */
 .login-footer {
-  margin-top: 24px;
+  text-align: center;
   font-size: 12px;
   color: #94a3b8;
+  margin-top: 18px;
 }

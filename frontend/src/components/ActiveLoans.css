@@ -507,3 +507,65 @@
   color: #15803d;
   font-weight: 600;
 }
+
+/* ================================
+   CARD ACTION ROW
+================================ */
+.card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  align-items: center;
+}
+
+/* Make return-btn fill remaining space when slip-btn is beside it */
+.card-actions .return-btn {
+  flex: 1;
+  margin-top: 0;
+}
+
+/* ---- Download Slip button ---- */
+.slip-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: white;
+  color: #4f46e5;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s;
+  flex-shrink: 0;
+}
+
+.slip-btn:hover {
+  background: #eef2ff;
+  border-color: #a5b4fc;
+}
+
+/* For returned cards where there's no return-btn, slip-btn fills full width */
+.card-actions:only-child .slip-btn,
+.card-actions .slip-btn:only-child {
+  width: 100%;
+}
+
+/* ---- Returned chip (if not already in your CSS) ---- */
+.returned-chip {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  margin-bottom: 12px;
+}
+
+.returned-label {
+  color: #16a34a;
+}
+
+.returned-value {
+  color: #15803d;
+  font-weight: 600;
+}
