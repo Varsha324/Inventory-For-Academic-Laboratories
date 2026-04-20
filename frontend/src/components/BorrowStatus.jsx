@@ -42,12 +42,14 @@ export default function BorrowStatus() {
   };
 
   // ===============================
-  // FETCH BORROW REQUESTS
+  // FETCH — backend now returns only
+  // this student's requests based on
+  // the JWT token role/email
   // ===============================
   useEffect(() => {
     const fetchBorrowStatus = async () => {
       try {
-        const res = await API.get("/requests");
+        const res = await API.get("/requests"); // ✅ backend filters by logged-in user
         setBorrowedData(res.data);
       } catch (error) {
         console.log("Error fetching borrow status:", error);
@@ -87,11 +89,11 @@ export default function BorrowStatus() {
             onClick={() => navigate("/borrow-status")}
           />
           <SidebarItem
-  icon={<MessageCircle />}
-  label="My Queries"
-  active={isActive("/my-queries")}
-  onClick={() => navigate("/my-queries")}
-/>
+            icon={<MessageCircle />}
+            label="My Queries"
+            active={isActive("/my-queries")}
+            onClick={() => navigate("/my-queries")}
+          />
         </nav>
 
         <div className="sidebar-footer">
@@ -106,7 +108,7 @@ export default function BorrowStatus() {
 
         <h2>Borrowed Components Status</h2>
         <p className="subtitle">
-          View borrowing history, collection schedule, and request status
+          View your borrowing history, collection schedule, and request status
         </p>
 
         <div className="table-container">
@@ -122,7 +124,7 @@ export default function BorrowStatus() {
                   <th>Due Date</th>
                   <th>Collection Date</th>
                   <th>Collection Time</th>
-                  <th>Returned On</th>   {/* ✅ new column */}
+                  <th>Returned On</th>
                   <th>Status</th>
                 </tr>
               </thead>
@@ -154,11 +156,8 @@ export default function BorrowStatus() {
                           : "Not Assigned"}
                       </td>
 
-                      <td>
-                        {item.allocatedTime || "Not Assigned"}
-                      </td>
+                      <td>{item.allocatedTime || "Not Assigned"}</td>
 
-                      {/* ✅ Returned On — shows date only for returned items */}
                       <td>
                         {item.status === "Returned" ? (
                           <span className="returned-date">
@@ -189,7 +188,6 @@ export default function BorrowStatus() {
   );
 }
 
-/* ================= Sidebar Item ================= */
 function SidebarItem({ icon, label, active, onClick }) {
   return (
     <div

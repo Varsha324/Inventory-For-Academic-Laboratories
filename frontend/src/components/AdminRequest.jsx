@@ -5,7 +5,7 @@ import {
   Box,
   Bell,
   LogOut,
-    MessageCircle,
+  MessageCircle,
 } from "lucide-react";
 import "./AdminRequest.css";
 import API from "../Api";
@@ -13,14 +13,25 @@ import API from "../Api";
 export default function AdminBorrowRequests() {
   const navigate = useNavigate();
 
-  const [requests, setRequests] = useState([]);
-  const [allocatedDate, setAllocatedDate] = useState({});
-  const [allocatedTime, setAllocatedTime] = useState({});
+  const [requests,       setRequests]       = useState([]);
+  const [allocatedDate,  setAllocatedDate]  = useState({});
+  const [allocatedTime,  setAllocatedTime]  = useState({});
+
+  // =============================
+  // FORMAT DATE
+  // =============================
+  const formatDate = (date) => {
+    if (!date) return "-";
+    return new Date(date).toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+  };
 
   // =============================
   // FETCH REQUESTS
   // =============================
-
   const fetchRequests = async () => {
     try {
       const res = await API.get("/requests");
@@ -37,14 +48,12 @@ export default function AdminBorrowRequests() {
   // =============================
   // APPROVE / UPDATE REQUEST
   // =============================
-
   const approveRequest = async (id) => {
     try {
       await API.put(`/requests/${id}/approve`, {
         allocatedDate: allocatedDate[id],
         allocatedTime: allocatedTime[id],
       });
-
       fetchRequests();
     } catch (error) {
       console.log(error);
@@ -54,7 +63,6 @@ export default function AdminBorrowRequests() {
   // =============================
   // REJECT REQUEST
   // =============================
-
   const rejectRequest = async (id) => {
     try {
       await API.put(`/requests/${id}/reject`);
@@ -63,18 +71,7 @@ export default function AdminBorrowRequests() {
       console.log(error);
     }
   };
-// =============================
-// RETURN COMPONENT
-// =============================
 
-const returnComponent = async (id) => {
-  try {
-    await API.put(`/requests/${id}/return`);
-    fetchRequests();
-  } catch (error) {
-    console.log(error);
-  }
-};
   return (
     <div className="admin-dashboard-container">
 
@@ -91,19 +88,17 @@ const returnComponent = async (id) => {
             label="Dashboard"
             onClick={() => navigate("/dashboard")}
           />
-
           <SidebarItem
             icon={<Box />}
             label="Components"
             onClick={() => navigate("/components")}
           />
-
           <SidebarItem
             icon={<Box />}
-            label="Borrow Requests" active
+            label="Borrow Requests"
+            active
             onClick={() => navigate("/admin-requests")}
           />
-
           <SidebarItem
             icon={<Box />}
             label="Active Loans"
@@ -112,10 +107,13 @@ const returnComponent = async (id) => {
           <SidebarItem
             icon={<MessageCircle />}
             label="Student Queries"
-            onClick={() => navigate("/student-queries")}
+            onClick={() => navigate("/admin-queries")}
           />
-
-          <SidebarItem icon={<Bell />} label="Notifications"  />
+          <SidebarItem
+            icon={<Bell />}
+            label="Notifications"
+            onClick={() => navigate("/notifications")}
+          />
         </nav>
 
         <div className="sidebar-footer">
@@ -129,12 +127,9 @@ const returnComponent = async (id) => {
       <main className="admin-main">
 
         <h2>Borrow Requests</h2>
-        <p className="subtitle">
-          Approve or reject component borrow requests
-        </p>
+        <p className="subtitle">Approve or reject component borrow requests</p>
 
         <div className="table-container">
-
           <table>
 
             <thead>
@@ -144,19 +139,18 @@ const returnComponent = async (id) => {
                 <th>Component</th>
                 <th>Qty</th>
                 <th>Purpose</th>
+                <th>Borrow Date</th>   {/* ✅ added */}
                 <th>Due Date</th>
                 <th>Collection Date</th>
                 <th>Collection Time</th>
                 <th>Status</th>
                 <th>Action</th>
-                <th>Return</th>
+                {/* ✅ Return column removed */}
               </tr>
             </thead>
 
             <tbody>
-
               {requests.map((req) => (
-
                 <tr key={req._id}>
 
                   <td>{req.student?.fullName}</td>
@@ -166,49 +160,35 @@ const returnComponent = async (id) => {
                   <td>{req.componentName}</td>
 
                   <td>{req.quantity}</td>
-                  <td>{req.notes}</td>
 
-                  <td>
-                    {req.dueDate
-                      ? new Date(req.dueDate).toLocaleDateString()
-                      : "-"}
-                  </td>
+                  <td>{req.notes || "-"}</td>
 
-                  {/* DATE INPUT */}
+                  {/* ✅ Borrow Date — from borrowDate field in schema */}
+                  <td>{formatDate(req.borrowDate)}</td>
 
+                  <td>{formatDate(req.dueDate)}</td>
+
+                  {/* Collection Date input */}
                   <td>
                     <input
                       type="date"
                       value={
                         allocatedDate[req._id] ||
-                        (req.allocatedDate
-                          ? req.allocatedDate.split("T")[0]
-                          : "")
+                        (req.allocatedDate ? req.allocatedDate.split("T")[0] : "")
                       }
                       onChange={(e) =>
-                        setAllocatedDate({
-                          ...allocatedDate,
-                          [req._id]: e.target.value,
-                        })
+                        setAllocatedDate({ ...allocatedDate, [req._id]: e.target.value })
                       }
                     />
                   </td>
 
-                  {/* TIME INPUT */}
-
+                  {/* Collection Time input */}
                   <td>
                     <input
                       type="time"
-                      value={
-                        allocatedTime[req._id] ||
-                        req.allocatedTime ||
-                        ""
-                      }
+                      value={allocatedTime[req._id] || req.allocatedTime || ""}
                       onChange={(e) =>
-                        setAllocatedTime({
-                          ...allocatedTime,
-                          [req._id]: e.target.value,
-                        })
+                        setAllocatedTime({ ...allocatedTime, [req._id]: e.target.value })
                       }
                     />
                   </td>
@@ -224,9 +204,7 @@ const returnComponent = async (id) => {
                       className="approve-btn"
                       onClick={() => approveRequest(req._id)}
                     >
-                      {req.status === "Pending"
-                        ? "Approve"
-                        : "Update"}
+                      {req.status === "Pending" ? "Approve" : "Update"}
                     </button>
 
                     {req.status === "Pending" && (
@@ -238,29 +216,12 @@ const returnComponent = async (id) => {
                       </button>
                     )}
                   </td>
-                  <td>
-  {req.status === "Approved" && (
-    <button
-      className="return-btn"
-      onClick={() => returnComponent(req._id)}
-    >
-      Return
-    </button>
-  )}
-
-  {req.status === "Returned" && (
-    <span className="returned-label">Returned</span>
-  )}
-</td>
 
                 </tr>
-
               ))}
-
             </tbody>
 
           </table>
-
         </div>
 
       </main>

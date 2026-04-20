@@ -3,13 +3,26 @@ const Request = require("../models/Request");
 const Component = require("../models/Component");
 
 // ================================
-// @desc    Get all borrow requests (Admin)
+// @desc    Get borrow requests
+//          Admin  → all requests
+//          Student → only their own (matched by email from JWT)
 // @route   GET /api/requests
-// @access  Private (Admin)
+// @access  Private
 // ================================
-
 const getRequests = asyncHandler(async (req, res) => {
-  const requests = await Request.find().sort({ createdAt: -1 });
+
+  const { role, email } = req.user; // decoded from JWT by validateToken
+
+  let requests;
+
+  if (role === "admin") {
+    // Admin sees everything
+    requests = await Request.find().sort({ createdAt: -1 });
+  } else {
+    // Student sees only their own requests — matched by email
+    requests = await Request.find({ "student.email": email }).sort({ createdAt: -1 });
+  }
+
   res.status(200).json(requests);
 });
 
@@ -18,7 +31,6 @@ const getRequests = asyncHandler(async (req, res) => {
 // @route   POST /api/requests
 // @access  Private (Student)
 // ================================
-
 const createRequest = asyncHandler(async (req, res) => {
   const {
     componentId,
@@ -71,7 +83,6 @@ const createRequest = asyncHandler(async (req, res) => {
 // @desc    Get single request
 // @route   GET /api/requests/:id
 // ================================
-
 const getSingleRequest = asyncHandler(async (req, res) => {
   const request = await Request.findById(req.params.id);
 
@@ -87,7 +98,6 @@ const getSingleRequest = asyncHandler(async (req, res) => {
 // @desc    Approve request + assign collection date/time
 // @route   PUT /api/requests/:id/approve
 // ================================
-
 const approveRequest = asyncHandler(async (req, res) => {
 
   const { allocatedDate, allocatedTime } = req.body;
@@ -108,9 +118,7 @@ const approveRequest = asyncHandler(async (req, res) => {
     throw new Error("Component not found");
   }
 
-  // Deduct stock only first time approval
   if (request.status === "Pending") {
-
     if (component.availableQuantity < request.quantity) {
       res.status(400);
       throw new Error("Insufficient stock to approve request");
@@ -123,7 +131,6 @@ const approveRequest = asyncHandler(async (req, res) => {
     request.approvedBy = req.user.id;
   }
 
-  // Save collection date & time
   request.allocatedDate = allocatedDate;
   request.allocatedTime = allocatedTime;
 
@@ -136,12 +143,6 @@ const approveRequest = asyncHandler(async (req, res) => {
 // @desc    Mark component as returned
 // @route   PUT /api/requests/:id/return
 // ================================
-
-// ================================
-// @desc    Mark component as returned
-// @route   PUT /api/requests/:id/return
-// ================================
-
 const returnComponent = asyncHandler(async (req, res) => {
 
   const request = await Request.findById(req.params.id);
@@ -151,7 +152,6 @@ const returnComponent = asyncHandler(async (req, res) => {
     throw new Error("Request not found");
   }
 
-  // prevent double return
   if (request.status === "Returned") {
     res.status(400);
     throw new Error("Component already returned");
@@ -184,11 +184,11 @@ const returnComponent = asyncHandler(async (req, res) => {
     request,
   });
 });
+
 // ================================
 // @desc    Reject borrow request
 // @route   PUT /api/requests/:id/reject
 // ================================
-
 const rejectRequest = asyncHandler(async (req, res) => {
 
   const request = await Request.findById(req.params.id);
@@ -199,7 +199,6 @@ const rejectRequest = asyncHandler(async (req, res) => {
   }
 
   request.status = "Rejected";
-
   await request.save();
 
   res.status(200).json(request);
@@ -209,7 +208,6 @@ const rejectRequest = asyncHandler(async (req, res) => {
 // @desc    Delete request
 // @route   DELETE /api/requests/:id
 // ================================
-
 const deleteRequest = asyncHandler(async (req, res) => {
 
   const request = await Request.findById(req.params.id);

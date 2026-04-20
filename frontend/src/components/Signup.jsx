@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Lock, Mail, User, Eye, EyeOff, ShieldCheck } from "lucide-react";
+import { Lock, Mail, User, Eye, EyeOff, } from "lucide-react";
 import "./Login.css"; // reuse same CSS
 import API from "../Api";
 
@@ -12,7 +12,7 @@ export default function Signup() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
-  const [role, setRole] = useState("user");        // "user" | "admin" — matches backend enum
+  const [role]= useState("user");       
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -113,28 +113,8 @@ export default function Signup() {
             />
           </div>
 
-          {/* Role Selector */}
-          <div className="role-section">
-            <p className="role-label">
-              <ShieldCheck size={14} /> Register as
-            </p>
-            <div className="role-selector">
-              <button
-                type="button"
-                className={`role-btn ${role === "user" ? "active" : ""}`}
-                onClick={() => setRole("user")}
-              >
-                Student
-              </button>
-              <button
-                type="button"
-                className={`role-btn ${role === "admin" ? "active" : ""}`}
-                onClick={() => setRole("admin")}
-              >
-                Admin
-              </button>
-            </div>
-          </div>
+          
+
 
           <button type="submit" className="login-btn" disabled={loading}>
             {loading ? "Creating account..." : "Create Account"}
